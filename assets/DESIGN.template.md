@@ -214,8 +214,17 @@ O que as pessoas vão lembrar e onde ela aparece: topo (a cena), meio (a frase q
 
 Toque: alvos com pelo menos 44px. Hover só com mouse.
 
+## Decisões do cliente
+
+Cada escolha confirmada nas rodadas de feedback, com o motivo (`references/feedback.md` §5). Ex.:
+
+| Rodada | O cliente disse | Decisão |
+|---|---|---|
+| 1 | "o topo parece vazio" | vídeo do salão ocupa 60% do topo |
+
 ## Como evoluir
 
 1. Mude um componente por vez e cite o token (`{colors.primary}`, `{rounded.md}`).
 2. Cor nova só com papel novo; nunca uma segunda cor de ação.
 3. Depois de editar, rode o validador e gere o `css/tokens.css` de novo.
+4. Antes de mudar algo, leia **Decisões do cliente**: não desfaça uma escolha dele sem perguntar.
