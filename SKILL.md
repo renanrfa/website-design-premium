@@ -1,6 +1,6 @@
 ---
 name: website-design-premium
-description: Cria do zero ou transforma qualquer site, rascunho ou ideia em um site premium de alto nível (HTML, CSS e JS puros), com direção criativa própria a cada projeto (com ou sem referências enviadas), copy de conversão e acabamento de equipe sênior. Use quando pedirem para criar, refazer, redesenhar ou "deixar premium/bonito/profissional" um site institucional ou landing page, ou para avaliar por que um site parece amador ou "feito por IA".
+description: Cria do zero ou transforma qualquer site, rascunho ou ideia em um site premium de alto nível (HTML, CSS e JS puros), com direção criativa própria a cada projeto (com ou sem referências enviadas), copy de conversão e acabamento de equipe sênior. Inclui motor de animação próprio (cenas ao rolar, texto cinético, efeitos de cursor) e um teste de acabamento de estúdio. Use quando pedirem para criar, refazer, redesenhar ou "deixar premium/bonito/profissional/com animação" um site institucional ou landing page, ou para avaliar por que um site parece amador ou "feito por IA".
 ---
 
 # Website Design Premium
@@ -18,7 +18,7 @@ O resultado precisa parecer feito por uma equipe sênior: uma ação clara, tít
 4. **A página trabalha pelo visitante.** Pelo menos uma seção é uma ferramenta: busca, filtro, simulador, grade de horários, autoavaliação. É isso que separa o site premium do folheto.
 5. **A marca manda.** Use as cores, o logo e o tom do cliente. A skill entrega o método; a identidade é dele.
 6. **Um elemento assinatura por página.** Um objeto visual único, vindo do mundo do cliente (a treliça do teto, o espelho de vendas, o papel do exame), que as pessoas lembram. O resto contido para ele brilhar.
-7. **Cada seção cabe em uma tela** no computador e no celular, sem rolar para ver a informação inteira.
+7. **Cada seção cabe em uma tela** no computador e no celular, sem rolar para ver a informação inteira. Exceção: a cena presa (`data-scene`), em que a rolagem troca o conteúdo dentro de uma tela fixa; cada passo dela também cabe na tela.
 8. **Acabamento de estúdio.** Quem abre o site deve pensar "foi feito por um estúdio de ponta", no estilo próprio do cliente, nunca imitando a marca de outro. As 12 marcas e o teste do estúdio estão em `references/acabamento.md`.
 
 ## Fluxo
@@ -46,6 +46,6 @@ Siga na ordem. Cada etapa tem uma referência; leia-a quando chegar nela.
 - Não troque a identidade do cliente por uma estética da moda.
 - Não entregue o modelo inicial com outra cor: se o resultado puder ser confundido com ele ou com o projeto anterior, refaça a direção.
 - Não pule a etapa das 3 direções em site novo ou redesenho; só pule quando o cliente pedir para manter o visual atual.
-- Não use rótulo cheio de siglas e separadores ("ANÁLISE | CRM | LEADS"), numeração "01 / 02" decorativa, seta em todo botão, cartões idênticos em grade, ícones genéricos, gradiente sem função ou texto com "®" no título.
+- Não use rótulo cheio de siglas e separadores ("ANÁLISE | CRM | LEADS"), numeração "01 / 02" só decorativa (numerar passos de um processo real é permitido), seta em todo botão, cartões idênticos em grade, ícones genéricos, gradiente sem função ou texto com "®" no título.
 - Não crie mais de uma ação concorrendo no topo (no máximo uma primária e uma secundária discreta).
 - Não publique nada no site do cliente sem aprovação.

@@ -43,6 +43,12 @@ O amador acerta a ideia e erra os detalhes. O profissional acerta os dois. Use a
     - Rodapé desenhado (marca grande, contato e notas), não esquecido.
 12. **Honestidade visível.** Dado ilustrativo marcado como tal, sem números inventados, e conteúdo real do cliente. Um estúdio sério não mente na página.
 
+## Texto sobre foto (erro comum, confira sempre)
+
+- A película escura fica **entre** a foto e o texto. Se a foto e a película usam `z-index` negativo, a foto precisa de um valor menor (ex.: foto `-2`, película `-1`); senão a foto cobre a película e o texto some.
+- Escureça só onde o texto está (degradê lateral ou de baixo) e deixe a foto respirar no resto.
+- Confira o contraste no print, nos pontos mais claros da foto, no computador e no celular.
+
 ## Vícios de amador (procure e elimine)
 
 - Rótulo em caixa alta com espaçamento largo acima de todo título.
