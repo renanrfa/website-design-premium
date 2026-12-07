@@ -9,7 +9,8 @@ Gera, na pasta de saída:
   computador.jpg  primeira tela (1440x900) de todos, lado a lado, com o novo primeiro
   celular.jpg     primeira tela (390x844) de todos
   e, com --rolar, uma linha extra por fração da página (ex.: 0.25 = um quarto da rolagem).
-Avisos de cookies são fechados quando possível (botões "Aceitar"/"Accept"/"Recusar").
+Avisos de cookies são fechados quando possível (botão com o texto exato "Recusar", "Deny", "Accept"...).
+Sites que bloqueiam robôs (ex.: nike.com) aparecem como "Access Denied": troque por outra referência.
 """
 import asyncio
 import sys
@@ -19,7 +20,7 @@ from PIL import Image, ImageDraw
 from playwright.async_api import async_playwright
 
 TAMANHOS = {"computador": (1440, 900, False), "celular": (390, 844, True)}
-FECHAR = ["Recusar", "Rejeitar", "Reject", "Decline", "Aceitar", "Accept", "Aceptar", "OK", "Entendi"]
+FECHAR = ["Recusar", "Rejeitar", "Reject", "Reject all", "Decline", "Deny", "Aceitar", "Accept", "Accept all", "Allow all", "Aceptar", "Rechazar", "OK", "Entendi"]
 
 
 async def capturar(nav, url, w, h, toque, fracoes):
@@ -32,11 +33,12 @@ async def capturar(nav, url, w, h, toque, fracoes):
     await pg.wait_for_timeout(3000)
     for txt in FECHAR:  # fecha aviso de cookies para não esconder a primeira tela
         try:
-            b = pg.get_by_role("button", name=txt, exact=False).first
+            b = pg.get_by_role("button", name=txt, exact=True).first
             if await b.is_visible(timeout=300):
                 await b.click(timeout=800); await pg.wait_for_timeout(500); break
         except Exception:
             continue
+    await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(800)  # clicar pode ter rolado a página
     for f in [0.0] + fracoes:
         if f:
             alvo = await pg.evaluate(f"Math.round((document.documentElement.scrollHeight - innerHeight) * {f})")

@@ -14,8 +14,9 @@ Verifica em 360x740, 375x667, 390x844, 820x1180, 1366x768 e 1440x900:
   - erros no console, arquivos que falharam (404/500) e imagens quebradas;
   - links que apontam para "#" ou estão vazios;
   - mídia ampliada além da resolução (imagem ou vídeo exibido maior que o arquivo): FALHA acima de 1,5x;
-  - área da maior mídia na primeira tela (aviso abaixo de 50% no computador e 40% no celular,
+  - área ocupada por mídia na primeira tela (soma das imagens e vídeos visíveis) (aviso abaixo de 50% no computador e 40% no celular,
     references/composicao.md; marque data-tipografico no <body> se o topo for só tipográfico).
+Páginas só de texto (privacidade, termos, cookies) levam data-texto no <body>: sem exigência de botão e de mídia.
 Sai com código 1 se houver FALHA; avisos não reprovam.
 """
 import asyncio
@@ -58,9 +59,10 @@ MEDIR = """() => {
     return { src: (m.currentSrc || m.src || '').split('/').pop().slice(0, 40), fator: +fator.toFixed(2), area: Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) };
   }).filter(Boolean);
   const ampliadas = midias.filter(m => m.fator > 1.5).map(m => `${m.src} (${m.fator}x)`);
-  const maior = midias.reduce((a, m) => Math.max(a, m.area), 0) / (vw * vh);
+  // soma das mídias visíveis (uma parede de vídeos lado a lado conta inteira), limitada a 100%
+  const maior = Math.min(1, midias.reduce((a, m) => a + m.area, 0) / (vw * vh));
   return {
-    ampliadas, areaMidia: Math.round(maior * 100), tipografico: document.body.hasAttribute('data-tipografico'),
+    ampliadas, areaMidia: Math.round(maior * 100), tipografico: document.body.hasAttribute('data-tipografico'), texto: document.body.hasAttribute('data-texto'),
     largura: document.documentElement.scrollWidth, vw, vh,
     cta: r ? { texto: cta.innerText.trim().slice(0, 40), topo: Math.round(r.top), base: Math.round(r.bottom), coberto } : null,
     secoes, quebradas, vazios,
@@ -85,7 +87,9 @@ async def checar(url: str, prints: Path | None) -> int:
             # No celular, conteúdo largo demais faz o navegador reduzir o zoom (innerWidth cresce)
             if m["largura"] > w + 1 or m["vw"] > w + 1:
                 linha.append(f"FALHA conteúdo mais largo que a tela ({max(m['largura'], m['vw'])}px > {w}px)"); falhas += 1
-            if not m["cta"]:
+            if m["texto"]:
+                linha.append("página de texto (sem botão principal nem mídia exigidos)")
+            elif not m["cta"]:
                 linha.append("FALHA sem botão principal"); falhas += 1
             elif m["cta"]["base"] > m["vh"] or m["cta"]["topo"] < 0:
                 linha.append(f"FALHA botão principal fora da 1ª tela (base {m['cta']['base']}/{m['vh']})"); falhas += 1
@@ -102,7 +106,7 @@ async def checar(url: str, prints: Path | None) -> int:
             if m["ampliadas"]:
                 linha.append(f"FALHA mídia ampliada além da resolução: {m['ampliadas'][:3]}"); falhas += 1
             minimo = 40 if toque and w < 700 else 50
-            if not m["tipografico"] and m["areaMidia"] < minimo:
+            if not m["tipografico"] and not m["texto"] and m["areaMidia"] < minimo:
                 linha.append(f"aviso mídia ocupa só {m['areaMidia']}% da primeira tela (mínimo {minimo}%)")
             if m["secoes"]:
                 linha.append("aviso seções maiores que a tela: " + ", ".join(f"{s['id']}({s['h']})" for s in m["secoes"]))
