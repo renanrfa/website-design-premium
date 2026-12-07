@@ -1,6 +1,6 @@
-# Direção visual
+# Design: régua de qualidade e tokens
 
-Dois modos testados em produção. Escolha um pelo segmento e pela marca; depois troque só cores, fontes e logo.
+Os dois modos abaixo são **exemplos testados em produção**, não um molde. Eles mostram o nível de acabamento esperado. A aparência de cada projeto vem da direção criativa (`direcao-criativa.md` + `arquetipos.md`); use estes modos como ponto de partida só quando a direção escolhida pedir algo parecido.
 
 ## Modo A: Escuro forte
 

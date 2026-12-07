@@ -66,8 +66,9 @@ async def checar(url: str, prints: Path | None) -> int:
             await pagina.wait_for_timeout(2500)
             m = await pagina.evaluate(MEDIR)
             linha = [f"{nome:16} {w}x{h}"]
-            if m["largura"] > m["vw"] + 1:
-                linha.append(f"FALHA rolagem horizontal ({m['largura']}px)"); falhas += 1
+            # No celular, conteúdo largo demais faz o navegador reduzir o zoom (innerWidth cresce)
+            if m["largura"] > w + 1 or m["vw"] > w + 1:
+                linha.append(f"FALHA conteúdo mais largo que a tela ({max(m['largura'], m['vw'])}px > {w}px)"); falhas += 1
             if not m["cta"]:
                 linha.append("FALHA sem botão principal"); falhas += 1
             elif m["cta"]["base"] > m["vh"] or m["cta"]["topo"] < 0:

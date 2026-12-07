@@ -9,10 +9,11 @@ O método foi extraído de sites reais em produção (uma academia e uma clínic
 1. Lê o site atual (ou a ideia) e lista, em linguagem simples, o que o deixa amador.
 2. Monta um briefing de uma tela: oferta, público, ação principal, objeção e provas.
 3. Escreve a copy antes do layout, com fórmulas testadas (título em duas batidas, botão que diz o que acontece, perguntas reais).
-4. Escolhe a arquitetura de seções e um de dois modos visuais testados (**Escuro forte** ou **Claro luminoso**), adaptado à marca.
-5. Constrói a partir de um modelo inicial pronto (tokens, menu, topo, faixa corrida, abas, passos de conversão, galeria sanfona, perguntas, formulário, cookies).
-6. Aplica movimento só onde ajuda a leitura.
-7. Verifica em 6 tamanhos de tela com um script automático e entrega antes × depois.
+4. Escolhe a arquitetura de seções.
+5. **Cria 3 direções criativas bem diferentes** (luz, tipografia, composição, elemento assinatura, imagem e movimento), do zero a partir do mundo do cliente ou extraindo o DNA das referências enviadas, sem copiar. O cliente escolhe uma.
+6. Constrói a direção escolhida na página inteira, usando um modelo inicial só como base técnica (tokens, acessibilidade, menu, abas, sanfonas, formulário, cookies).
+7. Aplica movimento só onde ajuda a leitura.
+8. Verifica em 6 tamanhos de tela com um script automático e entrega antes × depois.
 
 ## Regras de ouro
 
@@ -20,7 +21,8 @@ O método foi extraído de sites reais em produção (uma academia e uma clínic
 - Copy antes do layout.
 - Nenhum número, depoimento ou cliente inventado.
 - Pelo menos uma seção que trabalha pelo visitante (busca, grade, simulador, autoavaliação).
-- A marca do cliente manda; ousadia em um lugar só.
+- O método é fixo; a aparência é sempre nova. Um elemento assinatura por página.
+- A marca do cliente manda.
 - Cada seção cabe em uma tela.
 
 ## Estrutura
@@ -29,7 +31,9 @@ O método foi extraído de sites reais em produção (uma academia e uma clínic
 SKILL.md                 fluxo e princípios (o agente lê primeiro)
 references/
   copy.md                regras e fórmulas de texto
-  design.md              os dois modos visuais e os tokens
+  direcao-criativa.md    como criar 3 direções, com ou sem referências
+  arquetipos.md          12 composições, 10 pares de fontes, 8 estratégias de cor, 12 assinaturas
+  design.md              régua de qualidade, tokens e dois modos de exemplo
   secoes.md              catálogo de seções, em ordem
   movimento.md           o que animar e o que evitar
   checklist.md           sinais de site amador + checklist de entrega

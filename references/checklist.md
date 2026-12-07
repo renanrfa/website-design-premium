@@ -26,7 +26,8 @@
 - [ ] As 4 objeções (preço, como funciona, é para mim, e se não gostar) têm resposta.
 
 ### Visual
-- [ ] Um elemento marcante só; o resto contido.
+- [ ] Passou no teste de semelhança: difere do modelo inicial e do projeto anterior em 4 dos 6 eixos (luz, tipo, composição, assinatura, imagem, movimento).
+- [ ] Um elemento assinatura só, vindo do mundo do cliente; o resto contido.
 - [ ] Tokens em `:root`; nenhuma cor ou tamanho solto no meio do CSS.
 - [ ] Contraste AA em todo texto (4,5:1; 3:1 em título grande).
 - [ ] Fotos tratadas com a mesma cor; nenhuma esticada ou pixelada.

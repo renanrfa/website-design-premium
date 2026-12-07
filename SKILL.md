@@ -1,12 +1,14 @@
 ---
 name: website-design-premium
-description: Transforma qualquer site, rascunho ou ideia em um site premium de alto nível (HTML, CSS e JS puros), com copy de conversão, direção visual forte e acabamento de equipe sênior. Use quando pedirem para criar, refazer, redesenhar ou "deixar premium/bonito/profissional" um site institucional ou landing page, ou para avaliar por que um site parece amador ou "feito por IA".
+description: Cria do zero ou transforma qualquer site, rascunho ou ideia em um site premium de alto nível (HTML, CSS e JS puros), com direção criativa própria a cada projeto (com ou sem referências enviadas), copy de conversão e acabamento de equipe sênior. Use quando pedirem para criar, refazer, redesenhar ou "deixar premium/bonito/profissional" um site institucional ou landing page, ou para avaliar por que um site parece amador ou "feito por IA".
 ---
 
 # Website Design Premium
 
 Método extraído de sites reais que convertem e foram aprovados pelo dono, não de tendências.
 O resultado precisa parecer feito por uma equipe sênior: uma ação clara, títulos fortes, informação útil na própria página e nenhum enfeite sem função.
+
+**O método é fixo; a aparência é sempre nova.** Copy, seções e verificação garantem a qualidade. A direção criativa garante que cada site tenha uma cara própria e nunca repita o anterior nem o modelo inicial.
 
 ## Princípios (não negociáveis)
 
@@ -15,7 +17,7 @@ O resultado precisa parecer feito por uma equipe sênior: uma ação clara, tít
 3. **Fatos, nunca invenção.** Preços, números, depoimentos, clientes e prazos só entram se vierem da fonte. Sem prova real, deixe o espaço marcado como pendência; não invente.
 4. **A página trabalha pelo visitante.** Pelo menos uma seção é uma ferramenta: busca, filtro, simulador, grade de horários, autoavaliação. É isso que separa o site premium do folheto.
 5. **A marca manda.** Use as cores, o logo e o tom do cliente. A skill entrega o método; a identidade é dele.
-6. **Ousadia em um lugar só.** Um elemento marcante (o título gigante, a foto de fundo, a ferramenta) e o resto contido.
+6. **Um elemento assinatura por página.** Um objeto visual único, vindo do mundo do cliente (a treliça do teto, o espelho de vendas, o papel do exame), que as pessoas lembram. O resto contido para ele brilhar.
 7. **Cada seção cabe em uma tela** no computador e no celular, sem rolar para ver a informação inteira.
 
 ## Fluxo
@@ -27,8 +29,8 @@ Siga na ordem. Cada etapa tem uma referência; leia-a quando chegar nela.
 3. **Briefing de uma tela.** Preencha: oferta, público, ação principal, objeção principal, provas disponíveis, ferramenta útil possível, tom de voz. Sem isso, não siga.
 4. **Copy.** Escreva todos os textos com as fórmulas de `references/copy.md`. Corte jargão, siglas e marcas registradas do título.
 5. **Arquitetura.** Monte a sequência de seções com `references/secoes.md`. Normalmente 6 a 9 seções; nunca repita a mesma seção com outro nome.
-6. **Direção visual.** Escolha um dos dois modos de `references/design.md` (Escuro forte ou Claro luminoso) e ajuste às cores da marca. Defina tokens antes do primeiro componente.
-7. **Construir.** Parta de `assets/starter/` (HTML, CSS e JS puros, comentados). Textos variáveis (preço, telefone, links, horários) ficam em um só lugar no JS de configuração.
+6. **Direção criativa (3 direções).** Siga `references/direcao-criativa.md`: sem referências, parta da matéria-prima do negócio e da biblioteca de `references/arquetipos.md`; com referências, extraia o DNA (máx. 2 traços de cada) sem copiar. Construa a primeira tela de cada direção (computador e celular), passe no teste de semelhança e **deixe o cliente escolher**.
+7. **Construir a direção escolhida na página inteira.** Use `assets/starter/` só como base técnica (tokens, acessibilidade, comportamentos) e troque cores, fontes, raios, botões, fundos e composição. `references/design.md` traz os tokens e dois modos de exemplo; não são os únicos. Textos variáveis (preço, telefone, links, horários) ficam em um só lugar no JS de configuração.
 8. **Movimento por último.** Aplique só o que está em `references/movimento.md`. Movimento acompanha a leitura; não decora.
 9. **Verificar.** Rode `scripts/checar.py <url>`: 6 tamanhos, rolagem horizontal, botão principal visível na primeira tela, seções que cabem na tela, erros no console e imagens quebradas. Depois faça a autocrítica com `references/checklist.md`.
 10. **Entregar.** Mostre antes × depois lado a lado, a lista do que mudou, o que é pendência do cliente (provas, fotos, dados) e o que não foi testado.
@@ -41,6 +43,8 @@ Siga na ordem. Cada etapa tem uma referência; leia-a quando chegar nela.
 ## O que não fazer
 
 - Não troque a identidade do cliente por uma estética da moda.
+- Não entregue o modelo inicial com outra cor: se o resultado puder ser confundido com ele ou com o projeto anterior, refaça a direção.
+- Não pule a etapa das 3 direções em site novo ou redesenho; só pule quando o cliente pedir para manter o visual atual.
 - Não use rótulo cheio de siglas e separadores ("ANÁLISE | CRM | LEADS"), numeração "01 / 02" decorativa, seta em todo botão, cartões idênticos em grade, ícones genéricos, gradiente sem função ou texto com "®" no título.
 - Não crie mais de uma ação concorrendo no topo (no máximo uma primária e uma secundária discreta).
 - Não publique nada no site do cliente sem aprovação.
