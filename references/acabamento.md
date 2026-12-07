@@ -49,6 +49,11 @@ O amador acerta a ideia e erra os detalhes. O profissional acerta os dois. Use a
 - Escureça só onde o texto está (degradê lateral ou de baixo) e deixe a foto respirar no resto.
 - Confira o contraste no print, nos pontos mais claros da foto, no computador e no celular.
 
+## Aviso de cookies sem estragar a abertura
+
+- O aviso nunca cobre a primeira tela nem a cena de abertura: aparece quando a cena termina ou na primeira rolagem (ou depois de um tempo parado). Pixels e tags continuam bloqueados até o "Aceitar".
+- No celular, versão compacta (texto curto à esquerda, botões empilhados à direita), sem tampar o botão principal.
+
 ## Vícios de amador (procure e elimine)
 
 - Rótulo em caixa alta com espaçamento largo acima de todo título.
