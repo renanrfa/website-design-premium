@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR"><!-- Modo claro: <html lang="pt-BR" data-modo="claro"> -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- [Troque tudo o que está entre colchetes. Nenhum dado inventado.] -->
+  <title>[Marca] · [o que é, onde ou para quem]</title>
+  <meta name="description" content="[1 frase: o que oferece, para quem, e a ação principal.]">
+  <meta name="theme-color" content="#151311">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="[Marca] · [promessa curta]">
+  <meta property="og:description" content="[1 frase]">
+  <meta property="og:image" content="img/compartilhar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/marca.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"[Marca]","url":"[https://site]","telephone":"[+55…]","address":{"@type":"PostalAddress","streetAddress":"[rua, número]","addressLocality":"[cidade]","addressRegion":"[UF]","addressCountry":"BR"}}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ MENU ============ -->
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="#topo" aria-label="[Marca], início"><img src="img/logo.svg" alt="[Marca]" width="140" height="32"></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#ferramenta">[Seção 1]</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--sm btn--line" href="#" data-link="area">[Área do cliente]</a>
+        <a class="btn btn--sm btn--primary" href="#" data-link="acao">[Ação principal]</a>
+      </div>
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-celular"><span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="menu-celular" aria-label="Menu do celular">
+    <a href="#ferramenta">[Seção 1]</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a>
+    <a class="btn btn--primary btn--block" href="#" data-link="acao">[Ação principal]</a>
+  </nav>
+
+  <main id="conteudo">
+    <!-- ============ 1. TOPO ============ -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <img class="hero-media" src="img/topo.webp" alt="" width="2400" height="1500" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 class="hero-title" id="hero-title">
+          <span class="ln"><span>[Primeira batida]</span></span>
+          <span class="ln"><span><em>[segunda batida.]</em></span></span>
+        </h1>
+        <div class="hero-foot">
+          <p class="hero-sub">[O que fazer agora + o que ganha, em 1 frase.]</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#" data-link="acao" data-cta="principal">[Ação principal]</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. FAIXA CORRIDA (só fatos reais; a lista se repete 2x) ============ -->
+    <div class="ticker" aria-label="[os mesmos fatos, em texto corrido]">
+      <div class="ticker-track" aria-hidden="true">
+        <span>[Fato 1]</span><span>[Fato 2]</span><span>[Fato 3]</span><span>[Fato 4]</span>
+        <span>[Fato 1]</span><span>[Fato 2]</span><span>[Fato 3]</span><span>[Fato 4]</span>
+      </div>
+    </div>
+
+    <!-- ============ 4. FERRAMENTA (grade com abas por dia, busca, simulador…) ============ -->
+    <section class="sec" id="ferramenta" aria-labelledby="ferramenta-title">
+      <div class="wrap">
+        <div class="sec-head sec-head--split">
+          <h2 class="sec-title reveal" id="ferramenta-title">[Nome da coisa.]</h2>
+          <p class="lead reveal">[Para que serve, em 1 frase.]</p>
+        </div>
+        <div data-tabs class="reveal">
+          <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="a">[Aba A]</button><button type="button" role="tab" data-tab="b">[Aba B]</button></div>
+          <div data-panel="a">[Conteúdo A]</div>
+          <div data-panel="b" hidden>[Conteúdo B]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. CONVERSÃO EM PASSOS (na cor da marca) ============ -->
+    <section class="sec sec--brand" id="comecar" aria-labelledby="comecar-title">
+      <div class="wrap convert">
+        <div>
+          <h2 class="sec-title reveal" id="comecar-title">[Frase emocional curta.]</h2>
+          <p class="lead reveal" style="margin-top: var(--sp-4)">[Apoio: o que a pessoa ganha ao agir.]</p>
+        </div>
+        <div class="convert-card reveal">
+          <ol class="steps">
+            <li><span><strong>[Passo 1].</strong> [o que faz, e quanto tempo leva]</span></li>
+            <li><span><strong>[Passo 2].</strong> [o que faz]</span></li>
+            <li><span><strong>[Passo 3].</strong> [o que acontece no fim]</span></li>
+          </ol>
+          <a class="btn btn--primary btn--block" href="#" data-link="acao">[Ação principal]</a>
+          <p class="small" style="color: var(--muted-d)">[Para onde o botão leva.] <a class="link" href="#" data-link="whatsapp">[Prefere falar antes? WhatsApp]</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. PLANOS (fundo claro de pausa) ============ -->
+    <section class="sec sec--pause" id="planos" aria-labelledby="planos-title">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="sec-title reveal" id="planos-title">[Número de planos. Liberdade.]</h2></div>
+        <!-- [Cartões de plano: preço grande, período pequeno, condição e total. No celular, use .tabs.] -->
+      </div>
+    </section>
+
+    <!-- ============ 8. DEPOIS DA COMPRA (galeria sanfona) ============ -->
+    <section class="sec sec--alt" id="depois" aria-labelledby="depois-title">
+      <div class="wrap">
+        <div class="sec-head sec-head--split">
+          <h2 class="sec-title reveal" id="depois-title">[Depois da compra.]</h2>
+          <p class="lead reveal">[Quem acompanha e como.]</p>
+        </div>
+        <div class="accordion-gallery reveal">
+          <button type="button" class="ag-item is-open" aria-expanded="true">
+            <img src="img/etapa-1.webp" alt="" loading="lazy" width="1600" height="1000">
+            <span class="ag-tag">Etapa 1</span><span class="ag-vert">[Etapa 1]</span>
+            <span class="ag-body"><h3>[Etapa 1]</h3><p>[O que acontece.]</p></span>
+          </button>
+          <button type="button" class="ag-item" aria-expanded="false">
+            <img src="img/etapa-2.webp" alt="" loading="lazy" width="1600" height="1000">
+            <span class="ag-tag">Etapa 2</span><span class="ag-vert">[Etapa 2]</span>
+            <span class="ag-body"><h3>[Etapa 2]</h3><p>[O que acontece.]</p></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9. PERGUNTAS ============ -->
+    <section class="sec" id="duvidas" aria-labelledby="duvidas-title">
+      <div class="wrap faq">
+        <div>
+          <h2 class="sec-title reveal" id="duvidas-title">Antes de vir, talvez você queira saber.</h2>
+          <p class="lead reveal" style="margin-top: var(--sp-4)">Se a sua dúvida não estiver aqui, <a class="link" href="#" data-link="whatsapp">a equipe responde pelo WhatsApp</a>.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details open><summary>[Pergunta real 1]</summary><p>[Resposta de 1 a 3 frases.]</p></details>
+          <details><summary>[Pergunta real 2]</summary><p>[Resposta.]</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 10. CONTATO E LOCALIZAÇÃO ============ -->
+    <section class="sec sec--alt" id="contato" aria-labelledby="contato-title">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="contato-title">[No bairro da cidade.]</h2>
+        <!-- [Foto da fachada (mapa só no clique), endereço, rotas, WhatsApp e horários com <p data-open-now></p>.] -->
+        <p class="small" data-open-now></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 11. RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> [Marca]</span>
+      <nav aria-label="Rodapé">
+        <a href="politica-de-privacidade.html">Política de privacidade</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="#cookies" data-cookie-prefs>Preferências de cookies</a>
+        <a href="#topo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="cookie" hidden role="dialog" aria-label="Cookies">
+    <p>Usamos cookies para medir o desempenho do site e dos anúncios. Você escolhe. <a href="politica-de-privacidade.html">Política de privacidade</a></p>
+    <div><button type="button" data-consent="essential">Recusar</button><button type="button" data-consent="all">Aceitar</button></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/base.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+/* =====================================================================
+   MARCA DO CLIENTE
+   Só as variáveis que mudam em relação ao base.css. Exemplo (Modo A):
+   ===================================================================== */
+:root {
+  --brand:      #B3161C;  /* cor principal da marca */
+  --brand-deep: #7E0E13;  /* versão escura (degradês, hover) */
+  --brand-hi:   #E0383D;  /* versão clara (detalhes sobre o escuro) */
+  --on-brand:   #FFFFFF;  /* texto sobre a cor da marca (confira o contraste) */
+  /* --f-display: "…";  --f-body: "…"; */
+}

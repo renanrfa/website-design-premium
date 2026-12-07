@@ -1,0 +1,60 @@
+# Website Design Premium
+
+Skill para agentes de IA (Claude Code, Claude, Codex e outros compatíveis com Agent Skills) que transforma **qualquer site, rascunho ou ideia** em um site premium de alto nível, com copy de conversão e direção visual de equipe sênior, em HTML, CSS e JavaScript puros.
+
+O método foi extraído de sites reais em produção (uma academia e uma clínica) e testado refazendo um site B2B do zero.
+
+## O que ela faz
+
+1. Lê o site atual (ou a ideia) e lista, em linguagem simples, o que o deixa amador.
+2. Monta um briefing de uma tela: oferta, público, ação principal, objeção e provas.
+3. Escreve a copy antes do layout, com fórmulas testadas (título em duas batidas, botão que diz o que acontece, perguntas reais).
+4. Escolhe a arquitetura de seções e um de dois modos visuais testados (**Escuro forte** ou **Claro luminoso**), adaptado à marca.
+5. Constrói a partir de um modelo inicial pronto (tokens, menu, topo, faixa corrida, abas, passos de conversão, galeria sanfona, perguntas, formulário, cookies).
+6. Aplica movimento só onde ajuda a leitura.
+7. Verifica em 6 tamanhos de tela com um script automático e entrega antes × depois.
+
+## Regras de ouro
+
+- Uma ação principal, com o mesmo texto em toda a página.
+- Copy antes do layout.
+- Nenhum número, depoimento ou cliente inventado.
+- Pelo menos uma seção que trabalha pelo visitante (busca, grade, simulador, autoavaliação).
+- A marca do cliente manda; ousadia em um lugar só.
+- Cada seção cabe em uma tela.
+
+## Estrutura
+
+```
+SKILL.md                 fluxo e princípios (o agente lê primeiro)
+references/
+  copy.md                regras e fórmulas de texto
+  design.md              os dois modos visuais e os tokens
+  secoes.md              catálogo de seções, em ordem
+  movimento.md           o que animar e o que evitar
+  checklist.md           sinais de site amador + checklist de entrega
+assets/starter/          modelo inicial (index.html, css/base.css, css/marca.css, js/base.js, js/config.js)
+scripts/checar.py        verificação em 6 tamanhos de tela (Playwright)
+```
+
+## Instalação
+
+**Claude Code:** copie a pasta para `~/.claude/skills/website-design-premium/` (ou `.claude/skills/` do projeto).
+
+```bash
+git clone https://github.com/renanrfa/website-design-premium ~/.claude/skills/website-design-premium
+```
+
+Depois peça, por exemplo: *"Refaça o site https://exemplo.com.br usando a skill website-design-premium."*
+
+## Verificação
+
+```bash
+uv run --with playwright python scripts/checar.py http://127.0.0.1:8080/ --prints prints/
+```
+
+Mede rolagem horizontal, botão principal visível e sem nada por cima na primeira tela, seções maiores que a tela, erros no console, arquivos 404 e imagens quebradas, em 360×740, 375×667, 390×844, 820×1180, 1366×768 e 1440×900.
+
+## Licença
+
+MIT.
