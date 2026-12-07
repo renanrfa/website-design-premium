@@ -19,6 +19,9 @@
 
 ## Antes de entregar
 
+- [ ] `DESIGN.md` na raiz, validado com `npx -y @google/design.md lint` (0 erros, 0 avisos de contraste), descrevendo o que está no ar; `css/tokens.css` gerado dele.
+- [ ] Direções comparadas com `scripts/comparar.py` (todo par com 4 ou mais eixos diferentes).
+
 ### Copy
 - [ ] A ação principal tem o mesmo texto em toda a página.
 - [ ] Todo número, preço, horário e endereço foi conferido com a fonte.

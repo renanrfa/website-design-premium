@@ -80,4 +80,4 @@ Dê nota de 1 a 5 em cada item. Só mostre com **todas as notas ≥ 4**. O que f
 Para dar a nota:
 - Grave com `scripts/gravar.py` (computador e `--celular`).
 - Tire prints de cada seção.
-- Compare lado a lado com 2 ou 3 sites premiados do mesmo nível. Não para copiar, e sim para calibrar o olhar: "o meu está nesse nível de cuidado?".
+- Compare lado a lado com 2 ou 3 marcas da `biblioteca.md` de tom parecido (abra o site real e a ficha). Não para copiar, e sim para calibrar o olhar: "o meu está nesse nível de cuidado?". Confira também os números medidos lá (tamanho e espaçamento do título, peso, raio).

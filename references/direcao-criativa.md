@@ -28,6 +28,8 @@ Antes de escrever CSS, gere **3 ou 4 direções** que discordam entre si, e pelo
 
 ## Com referências: extrair o DNA, não copiar
 
+Se a referência for uma marca conhecida, ela pode já estar na biblioteca (`biblioteca.md`): baixe a ficha com `python3 scripts/referencia.py <marca>` e leia os valores exatos em vez de adivinhar pelo print.
+
 Para cada site ou imagem enviada:
 
 1. Faça prints da primeira tela e de 2 seções (computador e celular).
@@ -51,6 +53,8 @@ Se o cliente mandar referências **e** pedir algo novo, faça 2 direções guiad
 
 ## Ficha de cada direção (entregue junto com os prints)
 
+Escreva-a como um `DESIGN.md` curto em `direcoes/<letra>/DESIGN.md` (veja `design-md.md`), com a ficha no Overview. Ela deve trazer:
+
 - **Nome** curto e a ideia em 1 frase.
 - **Paleta** com 3 a 5 cores e o papel de cada uma (fundo, texto, destaque, apoio).
 - **Par tipográfico** (título + texto) e por quê.
@@ -67,4 +71,4 @@ Se o cliente mandar referências **e** pedir algo novo, faça 2 direções guiad
 
 ## Teste de semelhança (antes de mostrar)
 
-Coloque lado a lado a primeira tela das 3 direções e a do último projeto feito com esta skill. Se duas delas parecem do mesmo site com outra cor, refaça uma delas mudando luz, tipo e composição.
+Rode `python3 scripts/comparar.py direcoes/*/DESIGN.md <DESIGN.md do projeto anterior>`: ele compara os 6 eixos e reprova o par que diferir em menos de 4. Depois, confira a olho: coloque lado a lado a primeira tela das 3 direções e a do último projeto feito com esta skill. Se duas delas parecem do mesmo site com outra cor, refaça uma delas mudando luz, tipo e composição.

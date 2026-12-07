@@ -1,6 +1,6 @@
 # Arquétipos
 
-Biblioteca para montar direções diferentes. Combine 1 item de cada lista; não repita a combinação do projeto anterior.
+Biblioteca para montar direções diferentes. Combine 1 item de cada lista; não repita a combinação do projeto anterior. Para ver como marcas de ponta resolvem cada eixo (fonte, peso, tamanho, raio, cor), use `biblioteca.md`.
 
 ## 12 composições de topo
 
