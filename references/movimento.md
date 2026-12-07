@@ -92,3 +92,12 @@ Regras novas:
 - [ ] Sem JavaScript, o conteúdo aparece (o motor só esconde com `.mo`).
 - [ ] Gravação revista em câmera lenta (`scripts/gravar.py`).
 - [ ] Rolagem fluida no celular (sem pulos, sem travar).
+
+## Efeitos de acabamento (novos)
+
+| Efeito | Atributo | Quando usar |
+|---|---|---|
+| Frase que acende palavra por palavra ao rolar | `data-highlight` | uma frase-manifesto por página, em tamanho grande |
+| Imagem que abre até a largura total | `data-scrub="clipx 13 0; clipy 6 0"` + `data-scrub-range="0 .55"` (e `scale 1.14 1` na imagem de dentro) | a imagem mais importante da página, uma vez |
+| Topo sólido com desfoque + barra de progresso | receita em `acabamento.md` | páginas longas |
+| Trilho de etapas clicável sincronizado com a cena | evento `scene` → `--fill` em cada etapa | cenas com 4 ou mais etapas |

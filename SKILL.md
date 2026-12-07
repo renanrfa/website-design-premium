@@ -19,6 +19,7 @@ O resultado precisa parecer feito por uma equipe sênior: uma ação clara, tít
 5. **A marca manda.** Use as cores, o logo e o tom do cliente. A skill entrega o método; a identidade é dele.
 6. **Um elemento assinatura por página.** Um objeto visual único, vindo do mundo do cliente (a treliça do teto, o espelho de vendas, o papel do exame), que as pessoas lembram. O resto contido para ele brilhar.
 7. **Cada seção cabe em uma tela** no computador e no celular, sem rolar para ver a informação inteira.
+8. **Acabamento de estúdio.** Quem abre o site deve pensar "foi feito por um estúdio de ponta", no estilo próprio do cliente, nunca imitando a marca de outro. As 12 marcas e o teste do estúdio estão em `references/acabamento.md`.
 
 ## Fluxo
 
@@ -32,7 +33,7 @@ Siga na ordem. Cada etapa tem uma referência; leia-a quando chegar nela.
 6. **Direção criativa (3 direções).** Siga `references/direcao-criativa.md`: sem referências, parta da matéria-prima do negócio e da biblioteca de `references/arquetipos.md`; com referências, extraia o DNA (máx. 2 traços de cada) sem copiar. Construa a primeira tela de cada direção (computador e celular), passe no teste de semelhança e **deixe o cliente escolher**.
 7. **Construir a direção escolhida na página inteira.** Use `assets/starter/` só como base técnica (tokens, acessibilidade, comportamentos) e troque cores, fontes, raios, botões, fundos e composição. `references/design.md` traz os tokens e dois modos de exemplo; não são os únicos. Textos variáveis (preço, telefone, links, horários) ficam em um só lugar no JS de configuração.
 8. **Movimento.** Copie `assets/motion/` para a pasta do site (`motion/`) e siga `references/movimento.md`: linha do tempo do topo, assinatura de movimento da direção, cenas ao rolar e acabamento (curvas, toque, hover só com mouse, menos movimento). Grave com `scripts/gravar.py` e reveja em câmera lenta.
-9. **Verificar.** Rode `scripts/checar.py <url>`: 6 tamanhos, rolagem horizontal, botão principal visível na primeira tela, seções que cabem na tela, erros no console e imagens quebradas. Depois faça a autocrítica com `references/checklist.md`.
+9. **Verificar.** Rode `scripts/checar.py <url>`: 6 tamanhos, rolagem horizontal, botão principal visível na primeira tela, seções que cabem na tela, erros no console e imagens quebradas. Depois faça a autocrítica com `references/checklist.md` e o **teste do estúdio** de `references/acabamento.md` (todas as notas ≥ 4 antes de mostrar).
 10. **Entregar.** Mostre antes × depois lado a lado, a lista do que mudou, o que é pendência do cliente (provas, fotos, dados) e o que não foi testado.
 
 ## Saída esperada

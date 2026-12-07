@@ -26,6 +26,7 @@
 - [ ] As 4 objeções (preço, como funciona, é para mim, e se não gostar) têm resposta.
 
 ### Visual
+- [ ] Passou no teste do estúdio (`acabamento.md`): 8 critérios com nota ≥ 4, conferidos em vídeo e em print ampliado.
 - [ ] Passou no teste de semelhança: difere do modelo inicial e do projeto anterior em 4 dos 6 eixos (luz, tipo, composição, assinatura, imagem, movimento).
 - [ ] Um elemento assinatura só, vindo do mundo do cliente; o resto contido.
 - [ ] Tokens em `:root`; nenhuma cor ou tamanho solto no meio do CSS.

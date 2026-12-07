@@ -65,3 +65,7 @@
   .mo [data-reveal] { transform: none !important; filter: none !important; clip-path: none !important; transition: opacity 300ms ease; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* Frase que acende: palavras começam apagadas (o JS controla a opacidade) */
+.mo-hl-on .mo-hl { opacity: .16; transition: opacity 120ms linear; }
+@media (prefers-reduced-motion: reduce) { .mo-hl-on .mo-hl { opacity: 1 !important; } }

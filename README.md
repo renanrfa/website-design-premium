@@ -13,7 +13,8 @@ O método foi extraído de sites reais em produção (uma academia e uma clínic
 5. **Cria 3 direções criativas bem diferentes** (luz, tipografia, composição, elemento assinatura, imagem e movimento), do zero a partir do mundo do cliente ou extraindo o DNA das referências enviadas, sem copiar. O cliente escolhe uma.
 6. Constrói a direção escolhida na página inteira, usando um modelo inicial só como base técnica (tokens, acessibilidade, menu, abas, sanfonas, formulário, cookies).
 7. **Dá movimento de verdade**, com um motor de animação próprio e sem dependências: texto cinético, cenas que acontecem ao rolar, trilhos horizontais, contagens, desenhos de linha, ímã, inclinação 3D, luz que segue o cursor e troca de página. Tudo com o acabamento de Emil Kowalski (curvas, toque, interrupção, coreografia, menos movimento) e uma assinatura de movimento diferente por direção.
-8. Verifica em 6 tamanhos de tela com um script automático e entrega antes × depois.
+8. **Acabamento de estúdio.** 12 marcas de profissional de ponta (tipografia afinada, grade exata, imagem dirigida, ritmo, detalhes) e um teste com nota mínima antes de mostrar ao cliente. O site fica com cara de estúdio sem imitar a marca de ninguém.
+9. Verifica em 6 tamanhos de tela com um script automático e entrega antes × depois.
 
 ## Regras de ouro
 
@@ -37,6 +38,7 @@ references/
   design.md              régua de qualidade, tokens e dois modos de exemplo
   secoes.md              catálogo de seções, em ordem
   movimento.md           sistema de movimento: base Emil Kowalski + efeitos para sites
+  acabamento.md          as 12 marcas de um site feito por estúdio de ponta + teste do estúdio
   checklist.md           sinais de site amador + checklist de entrega
 assets/motion/           motor de animação (motion.css + motion.js, sem dependências)
 assets/starter/          modelo inicial (index.html, css/base.css, css/marca.css, js/base.js, js/config.js)

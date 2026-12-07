@@ -13,8 +13,9 @@
    data-delay="120"            atraso (ms) de um data-reveal ou data-split
    data-stagger                filhos com data-reveal entram em onda (atrasos desiguais)
    data-parallax="-0.15"       profundidade ao rolar (negativo sobe mais devagar)
-   data-scrub="scale 1 .7; opacity 1 .2; y 0 -40; x 0 -30%; blur 0 6; rotate 0 -4"
+   data-scrub="scale 1 .7; opacity 1 .2; y 0 -40; x 0 -30%; blur 0 6; rotate 0 -4; clipx 12 0; clipy 8 0"
                                liga propriedades à posição do elemento na tela
+   data-highlight           frase acende palavra por palavra ao rolar (texto longo de impacto)
    data-scrub-range="0.2 0.8"  trecho da passagem pela tela; "here" = a partir de onde está ao carregar
    data-scene                  seção presa (sticky) com progresso 0→1:
      [data-scene-steps] > [data-step]   ativa um passo por vez (classe is-active)
@@ -159,23 +160,35 @@
   const parse = (s) => s.split(';').map(x => x.trim()).filter(Boolean).map(x => { const [k, a, b] = x.split(/\s+/); return { k, a, b }; });
   const val = (s, p) => { const u = /%$/.test(s.a) ? '%' : 'px'; return lerp(parseFloat(s.a), parseFloat(s.b), p) + (['scale', 'opacity'].includes(s.k) ? '' : s.k === 'rotate' ? 'deg' : s.k === 'blur' ? 'px' : u); };
   const applyScrub = (el, specs, p) => {
-    let tf = '', op = null, fl = '';
+    let tf = '', op = null, fl = '', cx = null, cy = null;
     specs.forEach(s => {
+      if (s.k === 'clipx' || s.k === 'clipy') { const v = lerp(parseFloat(s.a), parseFloat(s.b), p); if (s.k === 'clipx') cx = v; else cy = v; return; }
       const v = val(s, p);
       if (s.k === 'x') tf += `translateX(${v}) `; else if (s.k === 'y') tf += `translateY(${v}) `;
       else if (s.k === 'scale') tf += `scale(${v}) `; else if (s.k === 'rotate') tf += `rotate(${v}) `;
       else if (s.k === 'opacity') op = v; else if (s.k === 'blur') fl = `blur(${v})`;
     });
     el.style.transform = tf; if (op !== null) el.style.opacity = op; if (fl) el.style.filter = fl;
+    if (cx !== null || cy !== null) el.style.clipPath = `inset(${(cy || 0).toFixed(2)}% ${(cx || 0).toFixed(2)}% round var(--clip-r, 28px))`;
   };
   const scrubs = REDUCE ? [] : $$('[data-scrub]').map(el => ({ el, specs: parse(el.dataset.scrub), r: el.dataset.scrubRange === 'here' ? null : (el.dataset.scrubRange || '0 1').split(' ').map(Number), cur: null }));
   const pars = REDUCE ? [] : $$('[data-parallax]').map(el => ({ el, f: parseFloat(el.dataset.parallax), y: 0 }));
   const scenes = $$('[data-scene]').map(el => ({
     el, steps: $$('[data-step]', el), track: el.querySelector('[data-hscroll]'), p: 0, cur: -1,
   }));
+  // Frase que acende palavra por palavra enquanto passa pela tela (ritmo de leitura)
+  const hls = $$('[data-highlight]').map(el => {
+    if (REDUCE) return null;
+    const words = []; const walk = (n) => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const w = document.createElement('span'); w.className = 'mo-hl'; w.textContent = t; words.push(w); f.append(w); } }); c.replaceWith(f); }
+      else if (c.nodeType === 1) walk(c);
+    });
+    el.setAttribute('aria-label', el.textContent.trim()); walk(el); el.classList.add('mo-hl-on');
+    return { el, words, p: 0 };
+  }).filter(Boolean);
   const visible = new Set();
   const vio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)); onScroll(); }, { rootMargin: '20% 0px' });
-  [...scrubs, ...pars, ...scenes].forEach(o => vio.observe(o.el));
+  [...scrubs, ...pars, ...scenes, ...hls].forEach(o => vio.observe(o.el));
 
   // Uma única função no laço (o Set evita duplicar a cada evento de rolagem)
   const scrollTick = () => {
@@ -197,6 +210,15 @@
       const target = (r.top + r.height / 2 - vh / 2) * o.f;
       o.y = lerp(o.y, target, 0.14); if (Math.abs(o.y - target) > 0.2) moving = true;
       o.el.style.transform = `translate3d(0, ${o.y.toFixed(2)}px, 0)`;
+    });
+    hls.forEach(o => {
+      if (!visible.has(o.el)) return;
+      const r = o.el.getBoundingClientRect();
+      // começa quando o topo passa 85% da tela e termina quando o fim chega a 45%
+      const p = clamp((vh * .85 - r.top) / Math.max(1, r.height + vh * .4));
+      o.p = lerp(o.p, p, 0.2); if (Math.abs(o.p - p) > 0.001) moving = true;
+      const n = o.words.length, x = o.p * (n + 2);
+      o.words.forEach((w, i) => { w.style.opacity = (0.16 + 0.84 * clamp(x - i)).toFixed(3); });
     });
     scenes.forEach(s => {
       if (!visible.has(s.el)) return;
