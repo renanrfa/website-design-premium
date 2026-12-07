@@ -117,6 +117,10 @@ A ideia em uma frase: **cada janela acesa é uma venda que não escapou.** A pá
 - **Elemento assinatura:** fachada de torres em canvas cujas janelas acendem
 - **Imagem:** fotos noturnas reais com a mesma luz azul e dourada
 - **Movimento:** luz viva (janelas acendem com a rolagem e com o cursor)
+- **Energia:** média (setor imobiliário: impacto contido, espaço vazio intencional)
+- **Arranjos:** T2 · M5 · M8 · M2 · M6 · M9 · M10 (`references/composicao.md`)
+
+**Régua** (`references/regua.md`): site atual do cliente, `stripe`, `linear.app` e um site de incorporadora premiado.
 
 **Características-chave:**
 - Um dourado só, para ação e destaque; nunca como fundo de seção.

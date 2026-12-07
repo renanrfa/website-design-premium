@@ -57,6 +57,17 @@ Regras novas:
 - **Orçamento de desempenho:** até 3 efeitos ligados à rolagem por tela; laço de animação único que para quando nada se mexe e quando sai da tela; nada de biblioteca pesada para o que o CSS e o motor fazem.
 - **Grave e reveja.** Grave a página (topo + rolagem) com `scripts/gravar.py` e assista em câmera lenta antes de entregar. Uma onda e uma fila parecem iguais na cabeça e diferentes na gravação.
 
+### Trocas de imagem no celular (aprendido na prática)
+
+No celular, o que parece natural é o que o dedo já conhece. Cortina presa à rolagem, vídeo que encolhe da tela cheia até uma janela e troca de enquadramento no meio do caminho parecem artificiais no toque.
+
+- **Troca de imagens = deslize nativo.** Galeria com `overflow-x: auto` + `scroll-snap-type: x mandatory`, uma imagem por vez (≈ 86% da largura, a próxima aparecendo na borda), indicador de posição. O dedo manda; nada de JS para arrastar.
+- **Troca automática = esmaecimento** de 400 a 600 ms entre mídias do **mesmo enquadramento** (mesma proporção e posição). Nunca recorte animado entre vídeos diferentes.
+- **Elemento que muda de tamanho** (tela cheia → janela) só se a mídia mantiver o mesmo corte durante todo o caminho (anime `clip-path` sobre a **mesma** mídia, nunca troque de elemento no meio).
+- **Pré-carregue antes de mostrar.** Vídeo ou imagem só aparece depois de pronta (`canplay`/`decode()`); até lá fica a capa no mesmo enquadramento. Nunca pisca capa → vídeo.
+- **Cena presa no celular** só para texto e números; para mídia, prefira a galeria com deslize.
+- **Assista à gravação do celular inteira em velocidade normal** (`scripts/gravar.py --celular`), não só a quadros soltos. Pulos, piscadas e cortes estranhos só aparecem no movimento.
+
 ## 4. Catálogo de efeitos (motor `assets/motion/`)
 
 | Efeito | Atributo | Bom para | Cuidado |
@@ -92,6 +103,8 @@ Regras novas:
 - [ ] Sem JavaScript, o conteúdo aparece (o motor só esconde com `.mo`).
 - [ ] Gravação revista em câmera lenta (`scripts/gravar.py`).
 - [ ] Rolagem fluida no celular (sem pulos, sem travar).
+- [ ] Trocas de mídia no celular por deslize nativo ou esmaecimento; nenhuma mídia pisca ao entrar (pré-carregada).
+- [ ] Gravação do celular assistida inteira em velocidade normal.
 
 ## Efeitos de acabamento (novos)
 

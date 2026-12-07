@@ -12,7 +12,10 @@ Verifica em 360x740, 375x667, 390x844, 820x1180, 1366x768 e 1440x900:
     e sem nada por cima (ex.: aviso de cookies);
   - seções (<section>) mais altas que a tela (aviso);
   - erros no console, arquivos que falharam (404/500) e imagens quebradas;
-  - links que apontam para "#" ou estão vazios.
+  - links que apontam para "#" ou estão vazios;
+  - mídia ampliada além da resolução (imagem ou vídeo exibido maior que o arquivo): FALHA acima de 1,5x;
+  - área da maior mídia na primeira tela (aviso abaixo de 50% no computador e 40% no celular,
+    references/composicao.md; marque data-tipografico no <body> se o topo for só tipográfico).
 Sai com código 1 se houver FALHA; avisos não reprovam.
 """
 import asyncio
@@ -32,7 +35,8 @@ TAMANHOS = {
 
 MEDIR = """() => {
   const vw = innerWidth, vh = innerHeight;
-  const cta = document.querySelector('[data-cta="principal"]') || document.querySelector('.btn');
+  const visivel = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  const cta = document.querySelector('[data-cta="principal"]') || [...document.querySelectorAll('.btn')].find(visivel);
   const r = cta ? cta.getBoundingClientRect() : null;
   let coberto = null;
   if (r) {
@@ -44,7 +48,19 @@ MEDIR = """() => {
   })).filter(s => s.h > vh * 1.05);
   const quebradas = [...document.images].filter(i => i.complete && i.naturalWidth === 0 && i.currentSrc).map(i => i.currentSrc);
   const vazios = [...document.querySelectorAll('a[href="#"], a:not([href])')].filter(a => !a.closest('[aria-hidden="true"]')).map(a => a.innerText.trim().slice(0, 40));
+  // Mídia ampliada: compara o tamanho exibido com o tamanho do arquivo (densidade 1x)
+  const midias = [...document.querySelectorAll('img, video')].filter(visivel).map(m => {
+    const r = m.getBoundingClientRect();
+    const nw = m.tagName === 'VIDEO' ? m.videoWidth : m.naturalWidth, nh = m.tagName === 'VIDEO' ? m.videoHeight : m.naturalHeight;
+    if (!nw || !nh) return null;
+    // com object-fit: cover a mídia é cortada; o fator é o maior entre largura e altura
+    const fator = (getComputedStyle(m).objectFit === 'cover') ? Math.max(r.width / nw, r.height / nh) : r.width / nw;
+    return { src: (m.currentSrc || m.src || '').split('/').pop().slice(0, 40), fator: +fator.toFixed(2), area: Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0)) };
+  }).filter(Boolean);
+  const ampliadas = midias.filter(m => m.fator > 1.5).map(m => `${m.src} (${m.fator}x)`);
+  const maior = midias.reduce((a, m) => Math.max(a, m.area), 0) / (vw * vh);
   return {
+    ampliadas, areaMidia: Math.round(maior * 100), tipografico: document.body.hasAttribute('data-tipografico'),
     largura: document.documentElement.scrollWidth, vw, vh,
     cta: r ? { texto: cta.innerText.trim().slice(0, 40), topo: Math.round(r.top), base: Math.round(r.bottom), coberto } : null,
     secoes, quebradas, vazios,
@@ -83,6 +99,11 @@ async def checar(url: str, prints: Path | None) -> int:
                 linha.append(f"FALHA {len(falhou)} arquivo(s) com erro: {falhou[0][:90]}"); falhas += 1
             if m["quebradas"]:
                 linha.append(f"FALHA {len(m['quebradas'])} imagem(ns) quebrada(s)"); falhas += 1
+            if m["ampliadas"]:
+                linha.append(f"FALHA mídia ampliada além da resolução: {m['ampliadas'][:3]}"); falhas += 1
+            minimo = 40 if toque and w < 700 else 50
+            if not m["tipografico"] and m["areaMidia"] < minimo:
+                linha.append(f"aviso mídia ocupa só {m['areaMidia']}% da primeira tela (mínimo {minimo}%)")
             if m["secoes"]:
                 linha.append("aviso seções maiores que a tela: " + ", ".join(f"{s['id']}({s['h']})" for s in m["secoes"]))
             if m["vazios"]:
