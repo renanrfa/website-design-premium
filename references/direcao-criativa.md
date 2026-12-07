@@ -4,7 +4,7 @@
 
 ## Regra de ouro
 
-Antes de escrever CSS, gere **3 direções** que discordam entre si. Mostre a primeira tela de cada uma (computador e celular) e deixe o cliente escolher. Uma direção só é aceita se for diferente das outras duas e do modelo inicial em **pelo menos 4 dos 6 eixos**:
+Antes de escrever CSS, gere **3 ou 4 direções** que discordam entre si, e pelo menos uma deve ser ousada (fora do que o setor costuma fazer). Mostre a primeira tela de cada uma (computador e celular) e deixe o cliente escolher. Uma direção só é aceita se for diferente das outras duas e do modelo inicial em **pelo menos 4 dos 6 eixos**:
 
 | Eixo | Opções (exemplos) |
 |---|---|
@@ -13,7 +13,7 @@ Antes de escrever CSS, gere **3 direções** que discordam entre si. Mostre a pr
 | Composição do topo | um dos 12 arquétipos de `arquetipos.md` |
 | Elemento assinatura | o objeto visual único da página (veja abaixo) |
 | Imagem | foto real · recorte P&B · ilustração em linha · só tipografia · interface/objeto em CSS |
-| Movimento | desenho de linhas · preenchimento · contagem · troca de palavra · paralaxe leve · nenhum |
+| Movimento | uma das 10 assinaturas de `arquetipos.md` (a rolagem preenche, tipografia cinética, impacto, luz viva, trilho horizontal…) |
 
 ## Sem referências: do mundo do cliente para a página
 
@@ -56,7 +56,7 @@ Se o cliente mandar referências **e** pedir algo novo, faça 2 direções guiad
 - **Par tipográfico** (título + texto) e por quê.
 - **Arquétipo do topo** e **elemento assinatura**.
 - **Ritmo** das seções (ex.: claro → claro → escuro → cor → claro).
-- **Movimento-assinatura** (um só).
+- **Assinatura de movimento** (uma só, diferente das outras direções) e a **cena ao rolar** que conta a oferta.
 - O que foi tirado de cada referência, se houver.
 
 ## Depois da escolha

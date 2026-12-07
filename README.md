@@ -12,7 +12,7 @@ O método foi extraído de sites reais em produção (uma academia e uma clínic
 4. Escolhe a arquitetura de seções.
 5. **Cria 3 direções criativas bem diferentes** (luz, tipografia, composição, elemento assinatura, imagem e movimento), do zero a partir do mundo do cliente ou extraindo o DNA das referências enviadas, sem copiar. O cliente escolhe uma.
 6. Constrói a direção escolhida na página inteira, usando um modelo inicial só como base técnica (tokens, acessibilidade, menu, abas, sanfonas, formulário, cookies).
-7. Aplica movimento só onde ajuda a leitura.
+7. **Dá movimento de verdade**, com um motor de animação próprio e sem dependências: texto cinético, cenas que acontecem ao rolar, trilhos horizontais, contagens, desenhos de linha, ímã, inclinação 3D, luz que segue o cursor e troca de página. Tudo com o acabamento de Emil Kowalski (curvas, toque, interrupção, coreografia, menos movimento) e uma assinatura de movimento diferente por direção.
 8. Verifica em 6 tamanhos de tela com um script automático e entrega antes × depois.
 
 ## Regras de ouro
@@ -23,6 +23,7 @@ O método foi extraído de sites reais em produção (uma academia e uma clínic
 - Pelo menos uma seção que trabalha pelo visitante (busca, grade, simulador, autoavaliação).
 - O método é fixo; a aparência é sempre nova. Um elemento assinatura por página.
 - A marca do cliente manda.
+- Movimento conta a história; acabamento de Emil Kowalski em cada detalhe.
 - Cada seção cabe em uma tela.
 
 ## Estrutura
@@ -35,10 +36,12 @@ references/
   arquetipos.md          12 composições, 10 pares de fontes, 8 estratégias de cor, 12 assinaturas
   design.md              régua de qualidade, tokens e dois modos de exemplo
   secoes.md              catálogo de seções, em ordem
-  movimento.md           o que animar e o que evitar
+  movimento.md           sistema de movimento: base Emil Kowalski + efeitos para sites
   checklist.md           sinais de site amador + checklist de entrega
+assets/motion/           motor de animação (motion.css + motion.js, sem dependências)
 assets/starter/          modelo inicial (index.html, css/base.css, css/marca.css, js/base.js, js/config.js)
 scripts/checar.py        verificação em 6 tamanhos de tela (Playwright)
+scripts/gravar.py        grava a página (topo + rolagem) em vídeo para rever as animações
 ```
 
 ## Instalação
@@ -58,6 +61,10 @@ uv run --with playwright python scripts/checar.py http://127.0.0.1:8080/ --print
 ```
 
 Mede rolagem horizontal, botão principal visível e sem nada por cima na primeira tela, seções maiores que a tela, erros no console, arquivos 404 e imagens quebradas, em 360×740, 375×667, 390×844, 820×1180, 1366×768 e 1440×900.
+
+## Créditos
+
+Os fundamentos de movimento (curvas, durações, interrupção, coreografia, acessibilidade) foram adaptados da filosofia de design engineering de [Emil Kowalski](https://github.com/emilkowalski/skills) (licença MIT) e estendidos para sites de marketing.
 
 ## Licença
 

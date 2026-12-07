@@ -62,6 +62,21 @@ Confira o contraste (4,5:1 em texto; 3:1 em título grande).
 - Selo ou carimbo que "bate" na página ao chegar na oferta.
 - Antes × depois arrastável.
 
+## 10 assinaturas de movimento (uma por direção, nunca repetir na mesma rodada)
+
+| Assinatura | Como (motor `assets/motion/`) | Combina com |
+|---|---|---|
+| **A rolagem preenche** (tabela, mapa, prédio que enche) | `data-scene` + evento `scene` | ficha técnica, B2B, imobiliário |
+| **Tipografia cinética** (letras caem, funil encolhe) | `data-split="chars" data-anim="slam"` + `data-scrub` | tipografia pura, suíço |
+| **Impacto** (carimbo bate, página treme uma vez) | classe com keyframe + `--ease-slam` | cartaz, evento, varejo |
+| **Luz viva** (janelas, estrelas, pontos que acendem) | canvas + `Motion.tick` + cursor | noite, luxo, tecnologia |
+| **Trilho horizontal** (etapas ou produtos correm de lado) | `data-scene` + `data-hscroll` | portfólio, processo |
+| **Desenho de linha** (planta, mapa, assinatura) | `data-draw` | arquitetura, engenharia, saúde |
+| **Cortina e profundidade** (fotos abrem e flutuam) | `data-reveal="curtain"` + `data-parallax` | moda, gastronomia, turismo |
+| **Linhas opostas** (frases correm em sentidos contrários) | `data-scrub="x 6% -22%"` | cartaz, editorial |
+| **Pensamento** (frases trocam com desfoque) | passos com `filter: blur` | serifa, luxo, saúde |
+| **Objeto que responde** (cartão inclina, botão atrai) | `data-tilt`, `data-magnetic`, `data-spotlight` | produto, tecnologia |
+
 ## Variações por seção (para não repetir sempre o mesmo desenho)
 
 | Seção | Variação 1 | Variação 2 | Variação 3 |
